@@ -218,24 +218,18 @@
       });
 
       updateSecurity('', 'Complete the security check if prompted.');
-      window.turnstile.ready(() => {
-        try {
-          widgetId = window.turnstile.render('#securityCheck', {
-            sitekey: siteKey,
-            action: 'contact',
-            appearance: 'interaction-only',
-            size: 'flexible',
-            theme: 'dark',
-            'response-field': false,
-            callback: response => updateSecurity(response, 'Security check complete.'),
-            'expired-callback': () => updateSecurity('', 'Refreshing the security check…'),
-            'error-callback': () => {
-              updateSecurity('', 'The security check could not finish. If it does not retry, reload the page.');
-              return true;
-            }
-          });
-        } catch {
-          updateSecurity('', checkUnavailable);
+      widgetId = window.turnstile.render('#securityCheck', {
+        sitekey: siteKey,
+        action: 'contact',
+        appearance: 'interaction-only',
+        size: 'flexible',
+        theme: 'dark',
+        'response-field': false,
+        callback: response => updateSecurity(response, 'Security check complete.'),
+        'expired-callback': () => updateSecurity('', 'Refreshing the security check…'),
+        'error-callback': () => {
+          updateSecurity('', 'The security check could not finish. If it does not retry, reload the page.');
+          return true;
         }
       });
     } catch {
