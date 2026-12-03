@@ -13,6 +13,23 @@ npm start
 npm test
 ```
 
+Run the local Chromium browser suite with:
+```bash
+npx playwright install chromium
+npm run test:browser
+```
+Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an existing compatible Chromium binary. The suite intercepts analytics requests and uses local application responses for production-hostname tests.
+
+## Analytics verification
+
+The production GA4 tag loads only on `anotherexample.com` and `www.anotherexample.com`. Local and preview hostnames can exercise both UI flows without sending production analytics.
+
+The Playground queues `playground_comparison_completed` once after it displays both results and the diagnosis. The event includes the Playground page URL without query or fragment and the control and target outcome categories.
+
+Feedback queues `page_feedback_yes` or `page_feedback_no` on the first vote for a page in each browser profile. A visible confirmation shows the vote was recorded in the browser. If the tag is blocked, the vote can still be recorded and the analytics call can remain queued without reaching GA4.
+
+To verify delivery on an authorized production session, use a clean browser profile and a fresh page or storage state for each vote. Check the deployed tag for measurement ID `G-5SFR35J7ME`, then check the event name in the browser data layer and the GA4 collection request. Confirm receipt in the matching property's DebugView with an approved debug session. If the browser sends the request but reports do not show the event, check the property and stream, consent settings, active data filters, and reporting delay. Local browser tests verify event queuing with a stubbed tag. Live receipt requires access to the deployed site and the GA4 property.
+
 ## Main endpoints
 - `ANY /api/echo`
 - `ANY /api/cors/open`

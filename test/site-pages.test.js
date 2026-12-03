@@ -31,6 +31,8 @@ for (const [route, active, status = 200] of brandedPages) {
     assert.doesNotMatch(response.text.match(/<nav class="site-nav"[\s\S]*?<\/nav><\/details><\/nav>/)[0], /href="\/contact"/);
     assert.match(response.text, /class="site-footer"><a href="\/contact">Contact AnotherExample/);
     assert.match(response.text, /<script src="\/page-feedback\.js(?:\?v=\d+)?"(?: data-feedback-path="\/404")? defer><\/script>/);
+    assert.match(response.text, /<script src="\/analytics\.js" defer><\/script>/);
+    assert.doesNotMatch(response.text, /googletagmanager\.com\/gtag\/js/);
   });
 }
 

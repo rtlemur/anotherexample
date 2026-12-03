@@ -316,8 +316,20 @@ form.addEventListener("submit", async event => {
     statusLine.textContent = edited ? "Results reflect the submitted request. Run again to test your changes." : "Comparison complete · requests sent from this page’s origin.";
   } catch {
     statusLine.textContent = "The comparison could not be displayed. Try the Simple GET test case.";
+    return;
   } finally {
     runButton.disabled = false;
     get("results").setAttribute("aria-busy", "false");
+  }
+
+  if (!["anotherexample.com", "www.anotherexample.com"].includes(location.hostname)) return;
+  try {
+    window.gtag?.("event", "playground_comparison_completed", {
+      page_location: origin + "/cors/playground",
+      control_outcome: lastRun.baseline.kind,
+      target_outcome: lastRun.observation.kind,
+    });
+  } catch {
+    // Analytics should not affect the displayed comparison.
   }
 });

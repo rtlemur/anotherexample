@@ -4,7 +4,14 @@
   "private": true,
   "description": "A permanent second origin for browser and integration testing.",
   "main": "server.js",
-  "scripts": {"start":"node server.js","test":"node --test"},
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "test:browser": "playwright test"
+  },
   "dependencies": {"express":"^5.1.0","express-rate-limit":"^8.1.0","resend":"^6.25.0"},
-  "devDependencies": {"supertest":"^7.1.4"}
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "supertest": "^7.1.4"
+  }
 }
